@@ -1,0 +1,298 @@
+
+.confirmation-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #29203e, #100d1d 65%);
+  color: #f7f5ff;
+  font-family: Arial, sans-serif;
+}
+
+.confirmation-header {
+  height: 70px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #151123;
+  border-bottom: 1px solid #39304f;
+}
+
+.confirmation-brand {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.confirmation-brand:first-letter {
+  color: #e93b8c;
+}
+
+.confirmation-header button {
+  background: transparent;
+  border: 1px solid #65577f;
+  color: white;
+  border-radius: 7px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.ticket-container {
+  max-width: 760px;
+  margin: auto;
+  padding: 45px 20px;
+}
+
+.ticket-success {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.success-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #159d65;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 43px;
+  font-weight: bold;
+  box-shadow: 0 0 30px #159d6555;
+}
+
+.success-label {
+  color: #ed6ba8;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.ticket-success h1,
+.confirm-summary h1 {
+  font-size: 29px;
+  margin: 10px 0;
+}
+
+.ticket-success p:last-child,
+.confirm-subtitle {
+  color: #aaa4b9;
+  font-size: 13px;
+}
+
+.ticket-card,
+.confirm-summary-card {
+  background: #1c172b;
+  border: 1px solid #443653;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 15px 45px #0005;
+}
+
+.ticket-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.ticket-card-heading span:first-child {
+  color: #ed6ba8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.ticket-card-heading h2 {
+  font-size: 19px;
+}
+
+.confirmed-badge {
+  background: #174a39;
+  color: #5fe0a5;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.ticket-movie {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 25px 0;
+}
+
+.ticket-poster {
+  width: 90px;
+  height: 120px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #79345f, #241b38);
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.ticket-movie h2 {
+  font-size: 19px;
+}
+
+.ticket-movie p {
+  color: #aaa4b9;
+  font-size: 12px;
+}
+
+.ticket-divider {
+  border-top: 1px dashed #625475;
+  margin: 22px 0;
+}
+
+.ticket-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.ticket-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ticket-details span,
+.ticket-total span {
+  color: #aaa4b9;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.ticket-details strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.confirmed-text {
+  color: #5fe0a5 !important;
+}
+
+.ticket-price-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 13px 0;
+  color: #c7c0d3;
+  font-size: 13px;
+}
+
+.ticket-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #443653;
+}
+
+.ticket-total strong {
+  font-size: 25px;
+  color: #fff;
+}
+
+.ticket-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 25px;
+  color: #aaa4b9;
+  font-size: 11px;
+  text-align: center;
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.confirmation-actions button,
+.confirm-booking-button {
+  background: #ed2783;
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.confirmation-actions .secondary-action {
+  background: #292238;
+  border: 1px solid #625475;
+}
+
+.confirm-summary {
+  max-width: 600px;
+  margin: 55px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.confirm-summary-card {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.confirm-summary-card p {
+  color: #c7c0d3;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.confirm-booking-button {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.confirm-booking-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.booking-error {
+  color: #ff7777 !important;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-error {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  text-align: center;
+  background: #100d1d;
+  color: white;
+}
+
+@media (max-width: 500px) {
+  .ticket-container {
+    padding: 25px 12px;
+  }
+
+  .ticket-card {
+    padding: 17px;
+  }
+
+  .ticket-success h1,
+  .confirm-summary h1 {
+    font-size: 23px;
+  }
+
+  .ticket-details {
+    gap: 18px;
+  }
+
+  .ticket-card-heading {
+    align-items: flex-start;
+  }
+}

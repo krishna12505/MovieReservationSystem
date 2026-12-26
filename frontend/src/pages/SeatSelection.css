@@ -1,0 +1,529 @@
+
+.seat-app {
+  min-height: 100vh;
+  display: flex;
+  background: #101114;
+  color: #f4f4f5;
+  font-family: Arial, sans-serif;
+}
+
+.seat-sidebar {
+  width: 225px;
+  min-width: 225px;
+  background: #17181d;
+  border-right: 1px solid #303139;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.sidebar-logo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 45px;
+  padding: 0 10px;
+}
+
+.sidebar-logo span {
+  color: #ed2783;
+}
+
+.sidebar-label,
+.seat-breadcrumb {
+  color: #858692;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.seat-sidebar button {
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  color: #aaaab4;
+  cursor: pointer;
+}
+
+.seat-sidebar button:hover,
+.seat-sidebar button.sidebar-active {
+  background: #30202b;
+  color: #f45a9e;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 15px;
+  color: #858692;
+  font-size: 11px;
+  background: #202027;
+  border-radius: 10px;
+}
+
+.sidebar-help-icon {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #ed2783;
+  display: grid;
+  place-items: center;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.sidebar-bottom strong {
+  color: white;
+}
+
+.seat-main {
+  flex: 1;
+  min-width: 0;
+  max-width: 1450px;
+  margin: auto;
+  padding: 30px;
+}
+
+.seat-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.seat-topbar h1 {
+  font-size: 27px;
+  margin: 8px 0;
+}
+
+.seat-user {
+  background: #ed2783;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.seat-movie-info,
+.seat-layout-card,
+.seat-payment-card {
+  background: #191a20;
+  border: 1px solid #303139;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.seat-movie-info {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.seat-movie-poster {
+  width: 115px;
+  height: 145px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  background: linear-gradient(145deg, #6d2851, #1c1b26 75%);
+}
+
+.seat-movie-poster span {
+  color: #ff8cbd;
+  font-size: 9px;
+}
+
+.seat-movie-poster strong {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.seat-movie-poster small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #aaa;
+}
+
+.movie-status {
+  color: #35cb91;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.seat-movie-details h2 {
+  font-size: 22px;
+  margin: 9px 0;
+}
+
+.seat-genres {
+  color: #aaaab4;
+  font-size: 12px;
+}
+
+.seat-detail-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.seat-detail-grid div,
+.seat-payment-info div,
+.seat-total div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.seat-detail-grid span,
+.seat-payment-info span,
+.seat-total span {
+  color: #8e909d;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.seat-detail-grid strong {
+  font-size: 12px;
+}
+
+.seat-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.seat-section-heading h2 {
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.seat-subtitle {
+  font-size: 12px;
+  color: #92939d;
+}
+
+.hall-label {
+  color: #f45a9e;
+  background: #30202b;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.screen-area {
+  width: 100%;
+  max-width: 570px;
+  margin: 35px auto 45px;
+  text-align: center;
+}
+
+.screen-light {
+  height: 10px;
+  width: 75%;
+  margin: auto;
+  background: #ed2783;
+  filter: blur(18px);
+  opacity: 0.6;
+}
+
+.cinema-screen {
+  height: 45px;
+  border-radius: 50% 50% 12px 12px;
+  border-bottom: 5px solid #ed2783;
+  background: linear-gradient(#777, #27272d);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 5px;
+  box-shadow: 0 10px 25px #ed278322;
+}
+
+.seat-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding: 10px 5px 35px;
+  overflow-x: auto;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: max-content;
+}
+
+.row-label {
+  width: 18px;
+  color: #edc84c;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.row-end {
+  color: #edc84c;
+}
+
+.seat-group {
+  display: flex;
+  gap: 12px;
+}
+
+.seat-row .seat-group:first-of-type {
+  margin-right: 16px;
+}
+
+.seat-button {
+  width: 53px;
+  height: 43px;
+  border: none;
+  border-radius: 10px 10px 5px 5px;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.seat-button.available {
+  background: #159c69;
+  box-shadow: 0 4px 0 #0b6545;
+}
+
+.seat-button.available:hover {
+  background: #20c487;
+  transform: translateY(-3px);
+}
+
+.seat-button.selected {
+  background: #ed3971;
+  box-shadow: 0 4px 0 #a51b4b;
+}
+
+.seat-button.booked {
+  background: #62646e;
+  box-shadow: 0 4px 0 #41434b;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  color: #b4b4bd;
+  font-size: 11px;
+}
+
+.seat-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.available-dot {
+  background: #159c69;
+}
+
+.selected-dot {
+  background: #ed3971;
+}
+
+.booked-dot {
+  background: #62646e;
+}
+
+.seat-note {
+  color: #858692;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 22px;
+}
+
+.seat-payment-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.seat-payment-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.seat-payment-info strong {
+  font-size: 13px;
+}
+
+.discount-text {
+  color: #25c68b;
+}
+
+.seat-total {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.seat-total strong {
+  font-size: 23px;
+  color: #fff;
+}
+
+.proceed-button {
+  background: #ed2783;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 7px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.proceed-button:hover {
+  background: #ff459b;
+}
+
+.proceed-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.seat-loading,
+.seat-error {
+  background: #101114;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.seat-error {
+  color: #ff7777;
+}
+
+.seat-error button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #ed2783;
+  color: white;
+  cursor: pointer;
+}
+
+.seat-loader {
+  width: 35px;
+  height: 35px;
+  border: 4px solid #333;
+  border-top-color: #ed2783;
+  border-radius: 50%;
+  animation: seat-spin 0.8s linear infinite;
+}
+
+@keyframes seat-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1000px) {
+  .seat-sidebar {
+    width: 175px;
+    min-width: 175px;
+  }
+
+  .seat-main {
+    padding: 20px 14px;
+  }
+
+  .seat-payment-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .seat-total {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 600px) {
+  .seat-sidebar {
+    display: none;
+  }
+
+  .seat-movie-info {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .seat-movie-poster {
+    width: 85px;
+    height: 115px;
+  }
+
+  .seat-detail-grid {
+    gap: 15px;
+  }
+
+  .seat-row {
+    gap: 7px;
+  }
+
+  .seat-group {
+    gap: 7px;
+  }
+
+  .seat-row .seat-group:first-of-type {
+    margin-right: 9px;
+  }
+
+  .seat-button {
+    width: 39px;
+    height: 35px;
+    font-size: 9px;
+  }
+
+  .seat-layout-card {
+    padding: 14px 7px;
+  }
+
+  .seat-total {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .proceed-button {
+    width: 100%;
+  }
+}
