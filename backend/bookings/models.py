@@ -1,4 +1,6 @@
 
+import uuid
+
 from django.db import models
 from django.contrib.auth.models import User
 from movies.models import Movie, Seat
@@ -11,10 +13,13 @@ class Booking(models.Model):
         ('CANCELLED', 'Cancelled'),
     ]
 
+    # Allows both registered-user and guest bookings.
     user = models.ForeignKey(
         User,
-        on_delete=models.CASCADE,
-        related_name='bookings'
+        on_delete=models.SET_NULL,
+        related_name='bookings',
+        null=True,
+        blank=True
     )
 
     movie = models.ForeignKey(
@@ -36,11 +41,24 @@ class Booking(models.Model):
         default='CONFIRMED'
     )
 
-    # Prevent duplicate booking submissions
+    # Idempotency key for authenticated bookings.
     idempotency_key = models.CharField(
         max_length=100,
         null=True,
         blank=True
+    )
+
+    # Idempotency key for guest bookings.
+    guest_idempotency_key = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    # Private token used to access a guest's booking.
+    access_token = models.UUIDField(
+        default=uuid.uuid4,
+        editable=False
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -50,11 +68,19 @@ class Booking(models.Model):
             models.UniqueConstraint(
                 fields=['user', 'idempotency_key'],
                 name='unique_user_booking_idempotency'
-            )
+            ),
+            models.UniqueConstraint(
+                fields=['guest_idempotency_key'],
+                name='uniq_guest_booking_idem'
+            ),
+            models.UniqueConstraint(
+                fields=['access_token'],
+                name='uniq_booking_access_token'
+            ),
         ]
 
     def __str__(self):
-        return f"Booking {self.id} - {self.user.username}"
+        return f"Booking {self.id}"
 
 
 class BookingSeat(models.Model):
@@ -67,7 +93,7 @@ class BookingSeat(models.Model):
 
     seat = models.ForeignKey(
         Seat,
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name='booking_seats'
     )
 
@@ -80,4 +106,4 @@ class BookingSeat(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.booking.id} - {self.seat.seat_number}"
+        return f"{self.booking_id} - {self.seat.seat_number}"

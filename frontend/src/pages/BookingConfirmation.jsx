@@ -4,6 +4,36 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import api from "../services/api";
 import "./BookingConfirmation.css";
 
+const GUEST_BOOKINGS_KEY = "cineReserveGuestBookings";
+
+function saveGuestBooking(booking, accessToken) {
+  if (!booking?.id || !accessToken) {
+    return;
+  }
+
+  try {
+    const savedBookings = JSON.parse(
+      localStorage.getItem(GUEST_BOOKINGS_KEY) || "[]"
+    );
+
+    const updatedBookings = savedBookings.filter(
+      (item) => Number(item.id) !== Number(booking.id)
+    );
+
+    updatedBookings.unshift({
+      id: booking.id,
+      access_token: accessToken,
+    });
+
+    localStorage.setItem(
+      GUEST_BOOKINGS_KEY,
+      JSON.stringify(updatedBookings)
+    );
+  } catch (error) {
+    console.error("Unable to save guest booking:", error);
+  }
+}
+
 function BookingConfirmation() {
   const { movieId } = useParams();
   const { state } = useLocation();
@@ -14,7 +44,7 @@ function BookingConfirmation() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Keep the same key if the user retries this booking.
+  // Reuse the same key when retrying the same booking.
   const [idempotencyKey] = useState(() => crypto.randomUUID());
 
   useEffect(() => {
@@ -24,7 +54,9 @@ function BookingConfirmation() {
           ? response.data
           : response.data.results || [];
 
-        setMovie(list.find((item) => String(item.id) === String(movieId)));
+        setMovie(
+          list.find((item) => String(item.id) === String(movieId))
+        );
       })
       .catch(() => setMovie(null));
   }, [movieId]);
@@ -33,7 +65,9 @@ function BookingConfirmation() {
     return (
       <div className="confirmation-error">
         <h2>No booking information found.</h2>
-        <button onClick={() => navigate("/")}>Back to Movies</button>
+        <button onClick={() => navigate("/")}>
+          Back to Movies
+        </button>
       </div>
     );
   }
@@ -42,7 +76,9 @@ function BookingConfirmation() {
     ? booking.booking_seats.map((item) => item.seat_number)
     : [];
 
-  const seatCount = booking?.total_seats || state?.seatIds?.length || 0;
+  const seatCount =
+    booking?.total_seats || state?.seatIds?.length || 0;
+
   const originalAmount = seatCount * 150;
   const discount = seatCount >= 4 ? originalAmount * 0.15 : 0;
 
@@ -64,13 +100,26 @@ function BookingConfirmation() {
         }
       );
 
-      setBooking(response.data.booking);
+      const createdBooking = response.data.booking;
+      const accessToken = response.data.access_token;
+
+      // Save the guest booking credentials locally.
+      if (accessToken) {
+        saveGuestBooking(createdBooking, accessToken);
+      }
+
+      setBooking(createdBooking);
     } catch (err) {
       const data = err.response?.data;
+
       setError(
         data?.detail ||
         data?.error ||
-        (Array.isArray(data) ? data.join(", ") : JSON.stringify(data)) ||
+        (Array.isArray(data)
+          ? data.join(", ")
+          : typeof data === "object"
+            ? JSON.stringify(data)
+            : data) ||
         "Booking failed. Please try again."
       );
     } finally {
@@ -82,16 +131,24 @@ function BookingConfirmation() {
     return (
       <div className="confirmation-page">
         <header className="confirmation-header">
-          <div className="confirmation-brand">▶ CineReserve</div>
-          <button onClick={() => navigate("/")}>Home</button>
+          <div className="confirmation-brand">
+            ▶ CineReserve
+          </div>
+          <button onClick={() => navigate("/")}>
+            Home
+          </button>
         </header>
 
         <main className="ticket-container">
           <div className="ticket-success">
             <div className="success-icon">✓</div>
-            <p className="success-label">BOOKING SUCCESSFUL</p>
+            <p className="success-label">
+              BOOKING SUCCESSFUL
+            </p>
             <h1>Your Booking Is Confirmed!</h1>
-            <p>Your movie experience is waiting for you.</p>
+            <p>
+              Your movie experience is waiting for you.
+            </p>
           </div>
 
           <section className="ticket-card">
@@ -100,7 +157,9 @@ function BookingConfirmation() {
                 <span>CINERESERVE</span>
                 <h2>Booking Confirmation</h2>
               </div>
-              <span className="confirmed-badge">CONFIRMED</span>
+              <span className="confirmed-badge">
+                {booking.status}
+              </span>
             </div>
 
             <div className="ticket-movie">
@@ -109,11 +168,16 @@ function BookingConfirmation() {
               </div>
 
               <div>
-                <h2>{movie?.title || `Movie #${movieId}`}</h2>
+                <h2>
+                  {movie?.title || `Movie #${movieId}`}
+                </h2>
                 <p>Cinema Movie Experience</p>
                 <p>
-                  Show: {movie?.show_time
-                    ? new Date(movie.show_time).toLocaleString()
+                  Show:{" "}
+                  {movie?.show_time
+                    ? new Date(
+                        movie.show_time
+                      ).toLocaleString()
                     : "As scheduled"}
                 </p>
               </div>
@@ -129,7 +193,9 @@ function BookingConfirmation() {
 
               <div>
                 <span>STATUS</span>
-                <strong className="confirmed-text">{booking.status}</strong>
+                <strong className="confirmed-text">
+                  {booking.status}
+                </strong>
               </div>
 
               <div>
@@ -151,7 +217,9 @@ function BookingConfirmation() {
 
             <div className="ticket-price-row">
               <span>Ticket Price</span>
-              <strong>₹{originalAmount.toFixed(2)}</strong>
+              <strong>
+                ₹{originalAmount.toFixed(2)}
+              </strong>
             </div>
 
             <div className="ticket-price-row">
@@ -163,12 +231,21 @@ function BookingConfirmation() {
 
             <div className="ticket-total">
               <span>FINAL AMOUNT</span>
-              <strong>₹{Number(booking.total_amount).toFixed(2)}</strong>
+              <strong>
+                ₹{Number(booking.total_amount).toFixed(2)}
+              </strong>
             </div>
 
             <div className="ticket-footer">
-              <span>Thank you for booking with CineReserve!</span>
-              <span>Booking date: {new Date(booking.created_at).toLocaleString()}</span>
+              <span>
+                Thank you for booking with CineReserve!
+              </span>
+              <span>
+                Booking date:{" "}
+                {new Date(
+                  booking.created_at
+                ).toLocaleString()}
+              </span>
             </div>
           </section>
 
@@ -176,7 +253,11 @@ function BookingConfirmation() {
             <button onClick={() => navigate("/history")}>
               View My Bookings
             </button>
-            <button className="secondary-action" onClick={() => navigate("/")}>
+
+            <button
+              className="secondary-action"
+              onClick={() => navigate("/")}
+            >
               Explore More Movies
             </button>
           </div>
@@ -188,33 +269,49 @@ function BookingConfirmation() {
   return (
     <div className="confirmation-page">
       <header className="confirmation-header">
-        <div className="confirmation-brand">▶ CineReserve</div>
-        <button onClick={() => navigate(-1)}>← Back</button>
+        <div className="confirmation-brand">
+          ▶ CineReserve
+        </div>
+        <button onClick={() => navigate(-1)}>
+          ← Back
+        </button>
       </header>
 
       <main className="confirm-summary">
         <p className="success-label">ALMOST THERE</p>
         <h1>Confirm Your Booking</h1>
-        <p className="confirm-subtitle">Review your selection before confirming.</p>
+        <p className="confirm-subtitle">
+          Review your selection before confirming.
+        </p>
 
         <section className="confirm-summary-card">
           <h2>{movie?.title || `Movie #${movieId}`}</h2>
+
           <p>Movie ID: {movieId}</p>
+
           <p>
-            Show time: {movie?.show_time
+            Show time:{" "}
+            {movie?.show_time
               ? new Date(movie.show_time).toLocaleString()
               : "As scheduled"}
           </p>
+
           <div className="ticket-divider" />
-          <p>Selected Seats: {state.seatIds.length}</p>
+
+          <p>Selected Seats: {seatCount}</p>
           <p>Ticket Price: ₹{originalAmount.toFixed(2)}</p>
           <p>Discount: -₹{discount.toFixed(2)}</p>
+
           <div className="ticket-total">
             <span>FINAL AMOUNT</span>
-            <strong>₹{Number(state.amount).toFixed(2)}</strong>
+            <strong>
+              ₹{Number(state.amount).toFixed(2)}
+            </strong>
           </div>
 
-          {error && <p className="booking-error">{error}</p>}
+          {error && (
+            <p className="booking-error">{error}</p>
+          )}
 
           <button
             className="confirm-booking-button"
