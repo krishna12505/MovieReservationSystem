@@ -93,7 +93,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+
 # DATABASE CONFIGURATION
+
+DB_SSL = os.getenv("DB_SSL", "False").lower() == "true"
+
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
@@ -104,10 +108,23 @@ DATABASES = {
         "PORT": os.getenv("DB_PORT", "3306"),
         "OPTIONS": {
             "charset": "utf8mb4",
+            **(
+                {
+                    "ssl": {
+                        "ca": os.getenv(
+                            "DB_SSL_CA_PATH",
+                            str(BASE_DIR / "isrgrootx1.pem")
+                        )
+                    }
+                }
+                if DB_SSL else {}
+            ),
         },
         "CONN_MAX_AGE": 60,
     }
 }
+
+
 
 # PASSWORD VALIDATION
 AUTH_PASSWORD_VALIDATORS = [

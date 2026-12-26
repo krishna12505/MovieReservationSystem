@@ -1,18 +1,22 @@
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-venv/
-.venv/
-__pycache__/
+# Python
+**/venv/
+**/__pycache__/
 *.py[cod]
-*.log
 
-node_modules/
-dist/
-staticfiles/
+# Database backups
+**/data_backup/
 
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+# SSL certificates
+*.pem
+
+# Frontend
+**/node_modules/
+**/dist/
+
+# Django
+**/staticfiles/
