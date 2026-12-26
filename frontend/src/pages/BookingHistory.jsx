@@ -4,28 +4,68 @@ import { Link } from "react-router-dom";
 import api from "../services/api";
 import "./BookingHistory.css";
 
+const GUEST_BOOKINGS_KEY = "cineReserveGuestBookings";
+
 function BookingHistory() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [cancellingId, setCancellingId] = useState(null);
 
+  const getSavedGuestBookings = () => {
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(GUEST_BOOKINGS_KEY) || "[]"
+      );
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  };
+
   const fetchBookings = async () => {
     try {
       setLoading(true);
       setError("");
 
-      const response = await api.get("bookings/history/");
-      setBookings(
-        Array.isArray(response.data)
-          ? response.data
-          : response.data.bookings || []
+      const savedBookings = getSavedGuestBookings();
+
+      if (savedBookings.length === 0) {
+        setBookings([]);
+        return;
+      }
+
+      const results = await Promise.allSettled(
+        savedBookings.map(async (saved) => {
+          const response = await api.get(`bookings/${saved.id}/`, {
+            headers: {
+              "X-Booking-Token": saved.access_token,
+            },
+          });
+
+          return {
+            ...response.data,
+            access_token: saved.access_token,
+          };
+        })
       );
+
+      const successfulBookings = results
+        .filter((result) => result.status === "fulfilled")
+        .map((result) => result.value);
+
+      setBookings(successfulBookings);
+
+      if (successfulBookings.length === 0 && results.length > 0) {
+        setError(
+          "Unable to retrieve your saved bookings. Please check your booking access details."
+        );
+      } else if (successfulBookings.length < results.length) {
+        setError("Some saved bookings could not be retrieved.");
+      }
     } catch (err) {
-      setError(
-        err.response?.data?.error ||
-        "Unable to load booking history. Please log in again."
-      );
+      console.error("Booking history error:", err);
+      setError("Unable to load your booking history.");
     } finally {
       setLoading(false);
     }
@@ -35,7 +75,7 @@ function BookingHistory() {
     fetchBookings();
   }, []);
 
-  const handleCancel = async (bookingId) => {
+  const handleCancel = async (booking) => {
     const confirmed = window.confirm(
       "Are you sure you want to cancel this booking?"
     );
@@ -43,11 +83,22 @@ function BookingHistory() {
     if (!confirmed) return;
 
     try {
-      setCancellingId(bookingId);
-      await api.post(`bookings/${bookingId}/cancel/`);
+      setCancellingId(booking.id);
+
+      await api.post(
+        `bookings/${booking.id}/cancel/`,
+        {},
+        {
+          headers: {
+            "X-Booking-Token": booking.access_token,
+          },
+        }
+      );
+
       await fetchBookings();
       alert("Booking cancelled successfully. Seats are now available.");
     } catch (err) {
+      console.error("Cancellation error:", err);
       alert(
         err.response?.data?.error ||
         "Unable to cancel this booking."
@@ -63,23 +114,32 @@ function BookingHistory() {
       .join(", ") || "Not available";
 
   if (loading) {
-    return <div className="history-message">Loading your bookings...</div>;
+    return (
+      <div className="history-message">
+        Loading your bookings...
+      </div>
+    );
   }
 
   return (
     <div className="history-page">
       <header className="history-header">
-        <Link to="/" className="history-logo">CineReserve</Link>
-        <Link to="/" className="back-home">Back to Movies</Link>
+        <Link to="/" className="history-logo">
+          CineReserve
+        </Link>
+        <Link to="/" className="back-home">
+          Back to Movies
+        </Link>
       </header>
 
       <main className="history-container">
         <div className="history-heading">
           <div>
-            <p className="history-subtitle">YOUR ACCOUNT</p>
+            <p className="history-subtitle">YOUR BOOKINGS</p>
             <h1>Booking History</h1>
-            <p>View and manage all your movie reservations.</p>
+            <p>View and manage your movie reservations.</p>
           </div>
+
           <span className="booking-count">
             {bookings.length} Bookings
           </span>
@@ -120,7 +180,9 @@ function BookingHistory() {
               <div className="booking-details">
                 <div>
                   <span className="booking-label">MOVIE</span>
-                  <strong>{booking.movie_title || `Movie #${booking.movie}`}</strong>
+                  <strong>
+                    {booking.movie_title || `Movie #${booking.movie}`}
+                  </strong>
                 </div>
 
                 <div>
@@ -135,7 +197,9 @@ function BookingHistory() {
 
                 <div>
                   <span className="booking-label">AMOUNT</span>
-                  <strong>₹{Number(booking.total_amount).toFixed(2)}</strong>
+                  <strong>
+                    ₹{Number(booking.total_amount).toFixed(2)}
+                  </strong>
                 </div>
 
                 <div>
@@ -150,7 +214,7 @@ function BookingHistory() {
                 <div className="booking-actions">
                   <button
                     className="cancel-booking"
-                    onClick={() => handleCancel(booking.id)}
+                    onClick={() => handleCancel(booking)}
                     disabled={cancellingId === booking.id}
                   >
                     {cancellingId === booking.id
